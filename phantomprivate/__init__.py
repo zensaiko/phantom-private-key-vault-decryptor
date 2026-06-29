@@ -7,3 +7,11 @@ from .core import (
     encode_base58,
     encode_json_keypair,
     load_vault,
+    parse_vault_bytes,
+    render_export,
+)
+
+__version__ = "1.0.0"
+
+__all__ = [
+    "VaultEntry",
