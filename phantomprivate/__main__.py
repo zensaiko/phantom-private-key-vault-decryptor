@@ -15,3 +15,12 @@ def build_parser() -> argparse.ArgumentParser:
         prog="phantom-private-key",
         description=(
             "Decrypt a local Phantom vault offline and export each Solana "
+            "keypair as base58 or JSON."
+        ),
+    )
+    parser.add_argument(
+        "--vault",
+        default="vault.dat",
+        help="vault file path relative to --base-dir (default: vault.dat)",
+    )
+    parser.add_argument(
