@@ -7,3 +7,12 @@ as a JSON byte array.
 """
 
 from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import json
+import os
+import struct
+from dataclasses import dataclass
+from typing import Iterable, List, Sequence
