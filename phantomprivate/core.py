@@ -16,3 +16,12 @@ import os
 import struct
 from dataclasses import dataclass
 from typing import Iterable, List, Sequence
+
+VAULT_MAGIC = b"PHVLT1"
+SCRYPT_N = 1 << 14
+SCRYPT_R = 8
+SCRYPT_P = 1
+KEY_LEN = 32
+NONCE_LEN = 12
+TAG_LEN = 16
+B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
