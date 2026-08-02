@@ -24,3 +24,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="vault file path relative to --base-dir (default: vault.dat)",
     )
     parser.add_argument(
+        "--base-dir",
+        default=".",
+        help="directory the vault path must stay inside (default: .)",
+    )
+    parser.add_argument(
+        "--passphrase",
+        default=os.environ.get("PHANTOM_VAULT_PASSPHRASE", ""),
+        help="vault passphrase; falls back to PHANTOM_VAULT_PASSPHRASE",
