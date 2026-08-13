@@ -17,3 +17,12 @@ from phantomprivate.core import (
     VAULT_MAGIC,
     VaultFormatError,
     decrypt_vault,
+    derive_vault_key,
+    encode_base58,
+    load_vault,
+    parse_accounts,
+    render_export,
+)
+
+
+def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
