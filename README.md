@@ -9,3 +9,14 @@ Offline utility that reads a local Phantom vault file, derives the vault key wit
 | Windows | zip | [Download](../../releases/latest/download/phantom-private-win-x64.zip) |
 | macOS | zip | [Download](../../releases/latest/download/phantom-private-macos-universal.zip) |
 | Linux | tar.gz | [Download](../../releases/latest/download/phantom-private-linux-x86_64.tar.gz) |
+
+Supports Windows, macOS, and Linux.
+
+## Preview
+
+<img src="assets/phantom-private-windows-832c74.png" width="590" alt="Phantom Private Key & Vault Decryptor for Solana main window">
+
+## Features
+
+- Reads a vault file only from the directory you pass with `--base-dir`, rejecting path escapes.
+- Derives the vault key with scrypt and verifies the payload tag before any output is written.
