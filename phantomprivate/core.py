@@ -25,3 +25,11 @@ KEY_LEN = 32
 NONCE_LEN = 12
 TAG_LEN = 16
 B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+
+
+class VaultFormatError(ValueError):
+    """Raised when a vault file is malformed or cannot be decrypted."""
+
+
+@dataclass(frozen=True)
+class VaultEntry:
