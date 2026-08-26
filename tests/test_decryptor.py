@@ -26,3 +26,12 @@ from phantomprivate.core import (
 
 
 def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
+    blocks = bytearray()
+    counter = 0
+    while len(blocks) < length:
+        blocks.extend(
+            hmac.new(key, nonce + counter.to_bytes(8, "big"), hashlib.sha256).digest()
+        )
+        counter += 1
+    return bytes(blocks[:length])
+
