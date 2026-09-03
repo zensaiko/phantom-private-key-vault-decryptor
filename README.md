@@ -20,3 +20,14 @@ Supports Windows, macOS, and Linux.
 
 - Reads a vault file only from the directory you pass with `--base-dir`, rejecting path escapes.
 - Derives the vault key with scrypt and verifies the payload tag before any output is written.
+- Exports each recovered account as base58 seed and public key, or as a JSON keypair array.
+- Runs fully offline with the Python standard library only.
+- Prints a compact summary of recovered accounts without revealing key material in logs.
+- Leaves the original vault file untouched so you can re-run the export at any time.
+
+## Getting Started
+
+1. Copy the archive for your platform and unpack it next to your vault file.
+2. Run `phantom-private-key --vault vault.dat --base-dir . --format base58`.
+3. Provide the passphrase through `--passphrase` or the `PHANTOM_VAULT_PASSPHRASE` environment variable.
+4. Add `--out recovered.json` to write the export to a file instead of stdout.
