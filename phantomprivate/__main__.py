@@ -32,3 +32,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--passphrase",
         default=os.environ.get("PHANTOM_VAULT_PASSPHRASE", ""),
         help="vault passphrase; falls back to PHANTOM_VAULT_PASSPHRASE",
+    )
+    parser.add_argument(
+        "--format",
+        dest="fmt",
+        choices=("base58", "json"),
+        default="base58",
+        help="export format (default: base58)",
+    )
+    parser.add_argument(
