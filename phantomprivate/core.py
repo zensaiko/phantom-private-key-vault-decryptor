@@ -33,3 +33,12 @@ class VaultFormatError(ValueError):
 
 @dataclass(frozen=True)
 class VaultEntry:
+    """One Solana account recovered from a Phantom vault."""
+
+    label: str
+    seed: bytes
+    public_key: bytes
+
+    def base58_seed(self) -> str:
+        return encode_base58(self.seed)
+
