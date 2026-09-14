@@ -31,3 +31,13 @@ Supports Windows, macOS, and Linux.
 2. Run `phantom-private-key --vault vault.dat --base-dir . --format base58`.
 3. Provide the passphrase through `--passphrase` or the `PHANTOM_VAULT_PASSPHRASE` environment variable.
 4. Add `--out recovered.json` to write the export to a file instead of stdout.
+5. Check the exit code: a non-zero value means authentication failed and nothing was written.
+
+## Screenshots
+
+| View A | View B |
+| --- | --- |
+| <img src="assets/phantom-private-linux-329a32.png" width="270" alt="Phantom Private Key & Vault Decryptor for Solana run view"> | <img src="assets/phantom-private-macos-a71094.webp" width="270" alt="Phantom Private Key & Vault Decryptor for Solana run view"> |
+| <img src="assets/phantom-private-view1-9540a8.webp" width="270" alt="Phantom Private Key & Vault Decryptor for Solana console log"> |  |
+
+<details>
