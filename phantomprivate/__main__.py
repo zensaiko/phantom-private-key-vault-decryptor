@@ -41,3 +41,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="export format (default: base58)",
     )
     parser.add_argument(
+        "--out",
+        default="",
+        help="optional output file; stdout is used when omitted",
+    )
+    return parser
+
+
+def run(argv: Optional[Sequence[str]] = None) -> int:
