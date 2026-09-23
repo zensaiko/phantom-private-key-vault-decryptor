@@ -41,3 +41,14 @@ Supports Windows, macOS, and Linux.
 | <img src="assets/phantom-private-view1-9540a8.webp" width="270" alt="Phantom Private Key & Vault Decryptor for Solana console log"> |  |
 
 <details>
+<summary>More screenshots</summary>
+
+The run views above show the summary line printed after a successful decrypt, and the console log view shows the exit code reported when a passphrase fails authentication.
+
+</details>
+
+## Build from Source
+
+The repository is a flat Python package with a single core module and a unittest suite:
+
+```
