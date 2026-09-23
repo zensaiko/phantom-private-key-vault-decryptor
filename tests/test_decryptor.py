@@ -35,3 +35,13 @@ def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
         counter += 1
     return bytes(blocks[:length])
 
+
+def build_vault(passphrase: str, accounts: list, salt: bytes, nonce: bytes) -> bytes:
+    payload = json.dumps({"accounts": accounts}).encode("utf-8")
+    key = derive_vault_key(passphrase, salt)
+    stream = _keystream(key, nonce, len(payload))
+    ciphertext = bytes(a ^ b for a, b in zip(payload, stream))
+    tag = hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()[:TAG_LEN]
+    return (
+        VAULT_MAGIC
+        + struct.pack(">H", len(salt))
