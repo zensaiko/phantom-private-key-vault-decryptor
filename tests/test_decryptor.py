@@ -45,3 +45,12 @@ def build_vault(passphrase: str, accounts: list, salt: bytes, nonce: bytes) -> b
     return (
         VAULT_MAGIC
         + struct.pack(">H", len(salt))
+        + salt
+        + nonce
+        + ciphertext
+        + tag
+    )
+
+
+def sample_accounts() -> list:
+    seed = bytes(range(32))
