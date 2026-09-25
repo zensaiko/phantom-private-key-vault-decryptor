@@ -54,3 +54,13 @@ def build_vault(passphrase: str, accounts: list, salt: bytes, nonce: bytes) -> b
 
 def sample_accounts() -> list:
     seed = bytes(range(32))
+    public_key = bytes(reversed(range(32)))
+    return [
+        {
+            "label": "treasury",
+            "seed": base64.b64encode(seed).decode("ascii"),
+            "publicKey": base64.b64encode(public_key).decode("ascii"),
+        }
+    ]
+
+
