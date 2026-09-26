@@ -49,3 +49,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def run(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    if not args.passphrase:
+        parser.error("a passphrase is required via --passphrase or environment")
+    try:
+        entries = load_vault(args.vault, args.base_dir, args.passphrase)
+        rendered = render_export(entries, args.fmt)
+    except VaultFormatError as exc:
+        print(f"error: {exc}", file=sys.stderr)
