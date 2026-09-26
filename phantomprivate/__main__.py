@@ -58,3 +58,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         rendered = render_export(entries, args.fmt)
     except VaultFormatError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as handle:
+            handle.write(rendered)
+            handle.write("\n")
+        print(f"exported {len(entries)} account(s) to {args.out}")
+    else:
+        print(rendered)
