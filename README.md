@@ -52,3 +52,14 @@ The run views above show the summary line printed after a successful decrypt, an
 The repository is a flat Python package with a single core module and a unittest suite:
 
 ```
+pyproject.toml
+phantomprivate/__init__.py
+phantomprivate/__main__.py
+phantomprivate/core.py
+tests/test_decryptor.py
+```
+
+Run the checks locally with the standard library only:
+
+```
+python3 -m compileall -q .
