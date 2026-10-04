@@ -63,3 +63,14 @@ Run the checks locally with the standard library only:
 
 ```
 python3 -m compileall -q .
+python3 -m unittest discover -s tests -v
+```
+
+## Limitations
+
+- Only vault files in the documented binary layout (magic header, salt, nonce, ciphertext, tag) are accepted.
+- A wrong passphrase fails authentication and produces no partial output.
+- The tool never contacts a network and never modifies the original vault file.
+- Recovered material is written in plain form, so store exports on encrypted media.
+- Passphrase length and scrypt parameters are validated before decryption begins.
+- Multi-account vaults are exported in the order they appear in the file.
