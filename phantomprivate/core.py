@@ -42,3 +42,12 @@ class VaultEntry:
     def base58_seed(self) -> str:
         return encode_base58(self.seed)
 
+    def base58_public_key(self) -> str:
+        return encode_base58(self.public_key)
+
+    def json_keypair(self) -> str:
+        return encode_json_keypair(self.seed, self.public_key)
+
+
+@dataclass(frozen=True)
+class VaultHeader:
