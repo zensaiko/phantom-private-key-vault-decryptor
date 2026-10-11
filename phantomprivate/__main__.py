@@ -66,3 +66,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         print(f"exported {len(entries)} account(s) to {args.out}")
     else:
         print(rendered)
+    return 0
+
+
+def main(argv: Optional[Sequence[str]] = None) -> int:
+    return run(argv)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
