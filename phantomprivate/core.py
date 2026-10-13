@@ -51,3 +51,12 @@ class VaultEntry:
 
 @dataclass(frozen=True)
 class VaultHeader:
+    """Parsed fixed-size header of a vault blob."""
+
+    salt: bytes
+    nonce: bytes
+    ciphertext: bytes
+    tag: bytes
+
+
+def encode_base58(payload: bytes) -> str:
