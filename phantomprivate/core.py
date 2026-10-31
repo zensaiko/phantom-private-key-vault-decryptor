@@ -60,3 +60,12 @@ class VaultHeader:
 
 
 def encode_base58(payload: bytes) -> str:
+    """Encode bytes using the Bitcoin/Solana base58 alphabet."""
+    if not payload:
+        return ""
+    number = int.from_bytes(payload, "big")
+    digits: List[str] = []
+    while number > 0:
+        number, remainder = divmod(number, 58)
+        digits.append(B58_ALPHABET[remainder])
+    leading_zeros = len(payload) - len(payload.lstrip(b"\x00"))
