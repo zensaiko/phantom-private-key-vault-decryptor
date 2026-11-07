@@ -64,3 +64,12 @@ def sample_accounts() -> list:
     ]
 
 
+class VaultDecryptorTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.salt = hashlib.sha256(b"phantom-salt").digest()[:32]
+        self.nonce = hashlib.sha256(b"phantom-nonce").digest()[:NONCE_LEN]
+
+    def test_decrypt_vault_recovers_accounts(self) -> None:
+        blob = build_vault("unlock-me", sample_accounts(), self.salt, self.nonce)
+        plaintext = decrypt_vault(blob, "unlock-me")
+        entries = parse_accounts(plaintext)
