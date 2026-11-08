@@ -82,3 +82,13 @@ class VaultDecryptorTests(unittest.TestCase):
 
     def test_wrong_passphrase_is_rejected(self) -> None:
         blob = build_vault("unlock-me", sample_accounts(), self.salt, self.nonce)
+        with self.assertRaises(VaultFormatError):
+            decrypt_vault(blob, "wrong-passphrase")
+
+    def test_load_vault_and_render_json(self) -> None:
+        blob = build_vault("unlock-me", sample_accounts(), self.salt, self.nonce)
+        with tempfile.TemporaryDirectory() as tmp:
+            vault_path = os.path.join(tmp, "vault.dat")
+            with open(vault_path, "wb") as handle:
+                handle.write(blob)
+            entries = load_vault("vault.dat", tmp, "unlock-me")
