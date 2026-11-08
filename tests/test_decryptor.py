@@ -73,3 +73,12 @@ class VaultDecryptorTests(unittest.TestCase):
         blob = build_vault("unlock-me", sample_accounts(), self.salt, self.nonce)
         plaintext = decrypt_vault(blob, "unlock-me")
         entries = parse_accounts(plaintext)
+        self.assertEqual(len(entries), 1)
+        entry = entries[0]
+        self.assertEqual(entry.label, "treasury")
+        self.assertEqual(entry.seed, bytes(range(32)))
+        self.assertEqual(entry.public_key, bytes(reversed(range(32))))
+        self.assertEqual(encode_base58(b"\x00\x00\x01"), "112")
+
+    def test_wrong_passphrase_is_rejected(self) -> None:
+        blob = build_vault("unlock-me", sample_accounts(), self.salt, self.nonce)
