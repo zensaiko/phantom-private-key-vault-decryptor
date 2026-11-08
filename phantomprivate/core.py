@@ -69,3 +69,12 @@ def encode_base58(payload: bytes) -> str:
         number, remainder = divmod(number, 58)
         digits.append(B58_ALPHABET[remainder])
     leading_zeros = len(payload) - len(payload.lstrip(b"\x00"))
+    return "1" * leading_zeros + "".join(reversed(digits))
+
+
+def encode_json_keypair(seed: bytes, public_key: bytes) -> str:
+    """Render a keypair as the JSON byte array used by Solana tooling."""
+    if len(seed) != KEY_LEN:
+        raise VaultFormatError("seed must be 32 bytes")
+    if len(public_key) != KEY_LEN:
+        raise VaultFormatError("public key must be 32 bytes")
