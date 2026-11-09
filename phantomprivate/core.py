@@ -78,3 +78,11 @@ def encode_json_keypair(seed: bytes, public_key: bytes) -> str:
         raise VaultFormatError("seed must be 32 bytes")
     if len(public_key) != KEY_LEN:
         raise VaultFormatError("public key must be 32 bytes")
+    return json.dumps(list(seed) + list(public_key))
+
+
+def derive_vault_key(passphrase: str, salt: bytes) -> bytes:
+    """Derive the 32-byte vault key from a passphrase and salt."""
+    if not passphrase:
+        raise VaultFormatError("passphrase must not be empty")
+    return hashlib.scrypt(
