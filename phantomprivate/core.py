@@ -86,3 +86,12 @@ def derive_vault_key(passphrase: str, salt: bytes) -> bytes:
     if not passphrase:
         raise VaultFormatError("passphrase must not be empty")
     return hashlib.scrypt(
+        passphrase.encode("utf-8"),
+        salt=salt,
+        n=SCRYPT_N,
+        r=SCRYPT_R,
+        p=SCRYPT_P,
+        dklen=KEY_LEN,
+    )
+
+
