@@ -95,3 +95,12 @@ def derive_vault_key(passphrase: str, salt: bytes) -> bytes:
     )
 
 
+def parse_vault_bytes(blob: bytes) -> VaultHeader:
+    """Validate and split a raw vault blob into header fields."""
+    minimum = len(VAULT_MAGIC) + 2 + 32 + NONCE_LEN + TAG_LEN
+    if len(blob) < minimum:
+        raise VaultFormatError("vault blob is too short")
+    if blob[: len(VAULT_MAGIC)] != VAULT_MAGIC:
+        raise VaultFormatError("unrecognized vault magic")
+    offset = len(VAULT_MAGIC)
+    (salt_len,) = struct.unpack_from(">H", blob, offset)
