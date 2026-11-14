@@ -92,3 +92,12 @@ class VaultDecryptorTests(unittest.TestCase):
             with open(vault_path, "wb") as handle:
                 handle.write(blob)
             entries = load_vault("vault.dat", tmp, "unlock-me")
+            rendered = render_export(entries, "json")
+        decoded = json.loads(rendered)
+        self.assertEqual(decoded[0]["label"], "treasury")
+        self.assertEqual(len(decoded[0]["keypair"]), 64)
+        self.assertEqual(decoded[0]["publicKey"], encode_base58(bytes(reversed(range(32)))))
+
+
+if __name__ == "__main__":
+    unittest.main()
