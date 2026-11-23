@@ -104,3 +104,12 @@ def parse_vault_bytes(blob: bytes) -> VaultHeader:
         raise VaultFormatError("unrecognized vault magic")
     offset = len(VAULT_MAGIC)
     (salt_len,) = struct.unpack_from(">H", blob, offset)
+    offset += 2
+    if salt_len < 16 or salt_len > 64:
+        raise VaultFormatError("salt length out of range")
+    if len(blob) < offset + salt_len + NONCE_LEN + TAG_LEN:
+        raise VaultFormatError("vault blob is truncated")
+    salt = blob[offset : offset + salt_len]
+    offset += salt_len
+    nonce = blob[offset : offset + NONCE_LEN]
+    offset += NONCE_LEN
