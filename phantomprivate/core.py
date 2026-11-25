@@ -113,3 +113,12 @@ def parse_vault_bytes(blob: bytes) -> VaultHeader:
     offset += salt_len
     nonce = blob[offset : offset + NONCE_LEN]
     offset += NONCE_LEN
+    ciphertext = blob[offset : len(blob) - TAG_LEN]
+    tag = blob[len(blob) - TAG_LEN :]
+    if not ciphertext:
+        raise VaultFormatError("vault payload is empty")
+    return VaultHeader(salt=salt, nonce=nonce, ciphertext=ciphertext, tag=tag)
+
+
+def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
+    """Expand a deterministic counter-mode keystream from key and nonce."""
