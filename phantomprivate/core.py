@@ -122,3 +122,12 @@ def parse_vault_bytes(blob: bytes) -> VaultHeader:
 
 def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
     """Expand a deterministic counter-mode keystream from key and nonce."""
+    blocks = bytearray()
+    counter = 0
+    while len(blocks) < length:
+        blocks.extend(
+            hmac.new(
+                key, nonce + counter.to_bytes(8, "big"), hashlib.sha256
+            ).digest()
+        )
+        counter += 1
