@@ -131,3 +131,11 @@ def _keystream(key: bytes, nonce: bytes, length: int) -> bytes:
             ).digest()
         )
         counter += 1
+    return bytes(blocks[:length])
+
+
+def _xor(left: bytes, right: bytes) -> bytes:
+    return bytes(a ^ b for a, b in zip(left, right))
+
+
+def _authenticate(key: bytes, nonce: bytes, ciphertext: bytes) -> bytes:
