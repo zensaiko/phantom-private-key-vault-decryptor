@@ -139,3 +139,12 @@ def _xor(left: bytes, right: bytes) -> bytes:
 
 
 def _authenticate(key: bytes, nonce: bytes, ciphertext: bytes) -> bytes:
+    return hmac.new(key, nonce + ciphertext, hashlib.sha256).digest()[:TAG_LEN]
+
+
+def decrypt_vault(blob: bytes, passphrase: str) -> bytes:
+    """Decrypt a vault blob and return the plaintext JSON payload."""
+    header = parse_vault_bytes(blob)
+    key = derive_vault_key(passphrase, header.salt)
+    expected = _authenticate(key, header.nonce, header.ciphertext)
+    if not hmac.compare_digest(expected, header.tag):
