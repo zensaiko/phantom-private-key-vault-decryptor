@@ -148,3 +148,12 @@ def decrypt_vault(blob: bytes, passphrase: str) -> bytes:
     key = derive_vault_key(passphrase, header.salt)
     expected = _authenticate(key, header.nonce, header.ciphertext)
     if not hmac.compare_digest(expected, header.tag):
+        raise VaultFormatError("vault authentication failed")
+    stream = _keystream(key, header.nonce, len(header.ciphertext))
+    return _xor(header.ciphertext, stream)
+
+
+def _decode_field(value: object, name: str) -> bytes:
+    if not isinstance(value, str):
+        raise VaultFormatError(f"field {name} must be a string")
+    try:
