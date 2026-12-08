@@ -157,3 +157,12 @@ def _decode_field(value: object, name: str) -> bytes:
     if not isinstance(value, str):
         raise VaultFormatError(f"field {name} must be a string")
     try:
+        return base64.b64decode(value.encode("ascii"), validate=True)
+    except (ValueError, UnicodeEncodeError) as exc:
+        raise VaultFormatError(f"field {name} is not valid base64") from exc
+
+
+def parse_accounts(plaintext: bytes) -> List[VaultEntry]:
+    """Decode the decrypted JSON payload into vault entries."""
+    try:
+        document = json.loads(plaintext.decode("utf-8"))
