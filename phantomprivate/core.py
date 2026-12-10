@@ -166,3 +166,12 @@ def parse_accounts(plaintext: bytes) -> List[VaultEntry]:
     """Decode the decrypted JSON payload into vault entries."""
     try:
         document = json.loads(plaintext.decode("utf-8"))
+    except (ValueError, UnicodeDecodeError) as exc:
+        raise VaultFormatError("vault payload is not valid JSON") from exc
+    accounts = document.get("accounts") if isinstance(document, dict) else None
+    if not isinstance(accounts, list) or not accounts:
+        raise VaultFormatError("vault payload has no accounts")
+    entries: List[VaultEntry] = []
+    for index, account in enumerate(accounts):
+        if not isinstance(account, dict):
+            raise VaultFormatError(f"account {index} is malformed")
