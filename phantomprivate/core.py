@@ -175,3 +175,12 @@ def parse_accounts(plaintext: bytes) -> List[VaultEntry]:
     for index, account in enumerate(accounts):
         if not isinstance(account, dict):
             raise VaultFormatError(f"account {index} is malformed")
+        label = account.get("label", f"account-{index}")
+        if not isinstance(label, str) or not label:
+            raise VaultFormatError(f"account {index} has an invalid label")
+        seed = _decode_field(account.get("seed"), "seed")
+        public_key = _decode_field(account.get("publicKey"), "publicKey")
+        if len(seed) != KEY_LEN or len(public_key) != KEY_LEN:
+            raise VaultFormatError(f"account {index} has a wrong key length")
+        entries.append(VaultEntry(label=label, seed=seed, public_key=public_key))
+    return entries
