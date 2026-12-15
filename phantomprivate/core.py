@@ -184,3 +184,11 @@ def parse_accounts(plaintext: bytes) -> List[VaultEntry]:
             raise VaultFormatError(f"account {index} has a wrong key length")
         entries.append(VaultEntry(label=label, seed=seed, public_key=public_key))
     return entries
+
+
+def load_vault(path: str, base_dir: str, passphrase: str) -> List[VaultEntry]:
+    """Read a vault file inside base_dir and return its decrypted accounts."""
+    root = os.path.realpath(base_dir)
+    target = os.path.realpath(os.path.join(root, path))
+    if os.path.commonpath([root, target]) != root:
+        raise VaultFormatError("vault path escapes the base directory")
