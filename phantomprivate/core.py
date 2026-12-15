@@ -192,3 +192,12 @@ def load_vault(path: str, base_dir: str, passphrase: str) -> List[VaultEntry]:
     target = os.path.realpath(os.path.join(root, path))
     if os.path.commonpath([root, target]) != root:
         raise VaultFormatError("vault path escapes the base directory")
+    if not os.path.isfile(target):
+        raise VaultFormatError("vault file does not exist")
+    with open(target, "rb") as handle:
+        blob = handle.read()
+    return parse_accounts(decrypt_vault(blob, passphrase))
+
+
+def render_export(entries: Iterable[VaultEntry], fmt: str) -> str:
+    """Render recovered entries as base58 text or a JSON document."""
