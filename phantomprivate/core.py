@@ -201,3 +201,12 @@ def load_vault(path: str, base_dir: str, passphrase: str) -> List[VaultEntry]:
 
 def render_export(entries: Iterable[VaultEntry], fmt: str) -> str:
     """Render recovered entries as base58 text or a JSON document."""
+    rows: Sequence[VaultEntry] = list(entries)
+    if fmt == "base58":
+        return "\n".join(
+            f"{row.label}\t{row.base58_seed()}\t{row.base58_public_key()}"
+            for row in rows
+        )
+    if fmt == "json":
+        payload = [
+            {
