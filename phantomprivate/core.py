@@ -210,3 +210,12 @@ def render_export(entries: Iterable[VaultEntry], fmt: str) -> str:
     if fmt == "json":
         payload = [
             {
+                "label": row.label,
+                "seed": row.base58_seed(),
+                "publicKey": row.base58_public_key(),
+                "keypair": json.loads(row.json_keypair()),
+            }
+            for row in rows
+        ]
+        return json.dumps(payload, indent=2, sort_keys=True)
+    raise VaultFormatError(f"unsupported export format: {fmt}")
